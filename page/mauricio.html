@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Estampalos — Desarrollo Profesional de Aplicaciones Web</title>
+  <meta name="description" content="Desarrollo aplicaciones web tipo SaaS que ayudan a las personas y negocios a simplificar sus tareas diarias. Creo herramientas en línea fáciles de usar, como sistemas de agenda, páginas personalizadas, apps de productividad y soluciones que automatizan procesos. Mi objetivo es ofrecer servicios digitales accesibles que hagan la vida más fácil a los usuarios." />
+  <link rel="icon" href="data:;base64,iVBORw0KGgo=" />
+  <style>
+    :root {
+      --bg: #0f1724;
+      --card: #0b1220;
+      --accent: #6ee7b7;
+      --muted: #9aa7b8;
+      --radius: 14px;
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background: var(--bg); color: #e6f0f2; -webkit-font-smoothing: antialiased; }
+    body { display: flex; justify-content: center; padding: 32px; }
+    .container { width: 100%; max-width: 1000px; display: flex; flex-direction: column; gap: 32px; }
+
+    header { display: flex; justify-content: space-between; align-items: center; position: relative; margin-bottom: 16px; }
+    header h1 { font-size: 36px; margin: 0; }
+    header p.welcome { font-size: 20px; color: #ffffff; text-align: center; margin-bottom: 16px; font-style: italic; }
+    header p.lead { font-size: 18px; line-height: 1.6; color: var(--muted); max-width: 720px; margin: 0 auto; text-align: justify; }
+
+    .lang-switch { display: flex; gap: 8px; }
+    .lang-switch button { background: var(--accent); color: #0f1724; border: none; padding: 8px 14px; border-radius: var(--radius); font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 6px; transition: background 0.3s; }
+    .lang-switch button:hover { background: #34d399; }
+    .lang-switch button span { color: black; }
+
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .feature { background: rgba(255,255,255,0.03); padding: 24px; border-radius: var(--radius); border: 1px solid rgba(255,255,255,0.05); transition: transform 0.3s, box-shadow 0.3s; text-align: center; }
+    .feature:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,0.6); }
+    .feature h4, .feature p { color: var(--muted); line-height: 1.5; margin: 0; }
+    .feature h4 { color: var(--accent); margin-bottom: 8px; display: flex; flex-direction: column; align-items: center; }
+    .feature i { font-size: 32px; margin-top: 8px; color: var(--accent); }
+
+    .contact { text-align: center; margin-top: 32px; }
+    .contact a { color: var(--accent); text-decoration: none; font-weight: 600; transition: color 0.3s; }
+    .contact a:hover { color: #34d399; }
+
+    footer { text-align: center; margin-top: 40px; font-size: 14px; color: var(--muted); }
+
+    @media(max-width: 600px) { body { padding: 16px; } header h1 { font-size: 28px; } }
+  </style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Estampalos</h1>
+      <div class="lang-switch">
+        <button onclick="switchLang('es')"><span style="color:black">🌐</span> ES</button>
+        <button onclick="switchLang('en')"><span style="color:black">🌐</span> EN</button>
+      </div>
+    </header>
+
+    <p class="welcome" id="welcome" data-es="¡Hola! Soy Mauricio Ahumada y me dedico a desarrollar aplicaciones web tipo SaaS a través de mi empresa, Estampalos. Mi objetivo es crear herramientas digitales que faciliten las tareas diarias de personas y negocios de manera sencilla y eficiente." data-en="Hello! I'm Mauricio Ahumada, and I develop SaaS web applications through my company, Estampalos. My goal is to create digital tools that make daily tasks easier for people and businesses in a simple and efficient way." style="text-align:center; font-style:italic;">¡Hola! Soy Mauricio Ahumada y me dedico a desarrollar aplicaciones web tipo SaaS a través de mi empresa, Estampalos. Mi objetivo es crear herramientas digitales que faciliten las tareas diarias de personas y negocios de manera sencilla y eficiente.</p>
+
+    <p class="lead" id="lead" data-es="Desarrollo aplicaciones web tipo SaaS que ayudan a las personas y negocios a simplificar sus tareas diarias. Creo herramientas en línea fáciles de usar, como sistemas de agenda, páginas personalizadas, apps de productividad y soluciones que automatizan procesos. Mi objetivo es ofrecer servicios digitales accesibles que hagan la vida más fácil a los usuarios." data-en="I develop SaaS web applications that help people and businesses simplify their daily tasks. I create easy-to-use online tools like scheduling systems, custom pages, productivity apps, and solutions that automate processes. My goal is to offer accessible digital services that make users' lives easier." style="text-align:justify;">Desarrollo aplicaciones web tipo SaaS que ayudan a las personas y negocios a simplificar sus tareas diarias. Creo herramientas en línea fáciles de usar, como sistemas de agenda, páginas personalizadas, apps de productividad y soluciones que automatizan procesos. Mi objetivo es ofrecer servicios digitales accesibles que hagan la vida más fácil a los usuarios.</p>
+
+    <div class="features">
+      <div class="feature">
+        <h4 id="f1-title" data-es="Soluciones Personalizadas" data-en="Custom Solutions">Soluciones Personalizadas</h4>
+        <i class="bi bi-tools"></i>
+        <p id="f1-desc" data-es="Diseño y desarrollo herramientas a medida para emprendedores, profesionales y pequeñas empresas, optimizando sus procesos y tareas diarias." data-en="I design and develop tailored tools for entrepreneurs, professionals, and small businesses, optimizing their processes and daily tasks.">Diseño y desarrollo herramientas a medida para emprendedores, profesionales y pequeñas empresas, optimizando sus procesos y tareas diarias.</p>
+      </div>
+      <div class="feature">
+        <h4 id="f2-title" data-es="Aplicaciones SaaS Intuitivas" data-en="Intuitive SaaS Apps">Aplicaciones SaaS Intuitivas</h4>
+        <i class="bi bi-laptop"></i>
+        <p id="f2-desc" data-es="Creo aplicaciones web fáciles de usar que permiten a los usuarios centrarse en lo importante mientras la tecnología trabaja por ellos." data-en="I create easy-to-use web applications that allow users to focus on what matters while technology works for them.">Creo aplicaciones web fáciles de usar que permiten a los usuarios centrarse en lo importante mientras la tecnología trabaja por ellos.</p>
+      </div>
+      <div class="feature">
+        <h4 id="f3-title" data-es="Automatización de Procesos" data-en="Process Automation">Automatización de Procesos</h4>
+        <i class="bi bi-gear"></i>
+        <p id="f3-desc" data-es="Implemento soluciones que simplifican y automatizan tareas, ayudando a ahorrar tiempo y recursos." data-en="I implement solutions that simplify and automate tasks, helping save time and resources.">Implemento soluciones que simplifican y automatizan tareas, ayudando a ahorrar tiempo y recursos.</p>
+      </div>
+      <div class="feature">
+        <h4 id="f4-title" data-es="Accesible y Profesional" data-en="Accessible & Professional">Accesible y Profesional</h4>
+        <i class="bi bi-person-check"></i>
+        <p id="f4-desc" data-es="Mis servicios están diseñados para ser accesibles, seguros y confiables, ofreciendo una experiencia profesional sin complicaciones." data-en="My services are designed to be accessible, secure, and reliable, providing a professional experience without complications.">Mis servicios están diseñados para ser accesibles, seguros y confiables, ofreciendo una experiencia profesional sin complicaciones.</p>
+      </div>
+      <div class="feature">
+        <h4 id="f5-title" data-es="Optimización Continua" data-en="Continuous Optimization">Optimización Continua</h4>
+        <i class="bi bi-bar-chart-line"></i>
+        <p id="f5-desc" data-es="Analizo y mejoro constantemente las soluciones desarrolladas para asegurar eficiencia y máxima satisfacción del usuario." data-en="I constantly analyze and improve developed solutions to ensure efficiency and maximum user satisfaction.">Analizo y mejoro constantemente las soluciones desarrolladas para asegurar eficiencia y máxima satisfacción del usuario.</p>
+      </div>
+      <div class="feature">
+        <h4 id="f6-title" data-es="Soporte y Asesoría" data-en="Support & Guidance">Soporte y Asesoría</h4>
+        <i class="bi bi-chat-dots"></i>
+        <p id="f6-desc" data-es="Brindo soporte personalizado y asesoría en la implementación de herramientas digitales para garantizar resultados exitosos." data-en="I provide personalized support and guidance in implementing digital tools to ensure successful results.">Brindo soporte personalizado y asesoría en la implementación de herramientas digitales para garantizar resultados exitosos.</p>
+      </div>
+    </div>
+
+    <div class="contact">
+      <p id="contact" data-es="Contacto: <a href='mailto:vectores.plantillas@gmail.com'>vectores.plantillas@gmail.com</a>" data-en="Contact: <a href='mailto:vectores.plantillas@gmail.com'>vectores.plantillas@gmail.com</a>" style="text-align:center;">Contacto: <a href='mailto:vectores.plantillas@gmail.com'>vectores.plantillas@gmail.com</a></p>
+    </div>
+
+    <footer>
+      <p>© 2025 Estampalos — Desarrollo independiente de aplicaciones web</p>
+    </footer>
+  </div>
+
+  <script>
+    function switchLang(lang) {
+      document.querySelectorAll('[data-' + lang + ']').forEach(el => {
+        el.innerHTML = el.getAttribute('data-' + lang);
+      });
+    }
+  </script>
+</body>
+</html>
